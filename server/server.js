@@ -10,8 +10,15 @@ const PORT = process.env.PORT || 5000;
 // Connect to MongoDB (optional — app works without it)
 connectDB();
 
-// Middleware — allow both localhost and 127.0.0.1
-app.use(cors({ origin: ["http://localhost:5173", "http://127.0.0.1:5173"] }));
+// Middleware — allow local dev and Vercel production
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://code-pilot-alpha.vercel.app",
+    /\.vercel\.app$/  // allow all Vercel preview URLs too
+  ]
+}));
 app.use(express.json());
 
 // Routes
